@@ -111,7 +111,7 @@ left out of the tree, so they have no row.
 
 ## Status
 
-Version 0.6.0, an early release. It has had one test, on version 0.3.0 with
+Version 0.6.1, an early release. It has had one test, on version 0.3.0 with
 Claude: six tasks, one run each, given to an assistant that could not run R,
 whose scripts were then run and checked. Scripts written with the skill passed
 31 of 34 checks; scripts written without it passed 13 of 34. One run per task is

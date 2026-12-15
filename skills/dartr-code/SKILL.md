@@ -2,7 +2,7 @@
 name: dartr-code
 description: Write, fix or review dartR/dartRverse R code for SNP data (gl.* functions, genlight objects, DArT, DArTseq or SilicoDArT reports). Covers the dartRverse population-genetics packages (dartR.base, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked, dartR.sim) and the retired dartR package. Use whenever a request or a script mentions library(dartRverse), library(dartR), a gl.* function such as gl.read.dart, gl.filter.callrate, gl.report.heterozygosity, gl.pcoa or gl.fst.pop, or a genlight object, and whenever the user wants to filter SNPs, run a PCA or PCoA, or estimate FST, heterozygosity, relatedness, population structure or Ne from SNP data in R, even if no package is named. Supplies the exact signature of every function and the known traps that make dartR code run without error and return a wrong result.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Writing dartRverse code
@@ -81,7 +81,7 @@ Most `gl.*` functions work on a genlight object (class `dartR`): individuals in 
 - **Accessors.** `nInd(x)`, `nLoc(x)`, `nPop(x)`, `indNames(x)`, `locNames(x)`, `pop(x)`, `popNames(x)`.
 - **Metadata.** `x@other$ind.metrics` (one row per individual, in the object's order), `x@other$loc.metrics` (one row per locus), `x@other$latlon` (columns `lat`, `lon`), `x@other$history` (the calls that built the object).
 - **Subsetting.** `x[i, j]` and the `gl.keep.*` / `gl.drop.*` functions keep those tables in step with the genotypes. They do not recalculate the locus statistics; see trap 6.
-- **File-backed objects.** With `fbm = TRUE` a reader keeps the genotypes in a file (`x@fbm`), by default in R's temporary folder, and not in memory. Use it only for data too large for memory, and save such an object with `gl.save()`: `saveRDS()` stores a pointer to a file that is gone in the next session. Read `references/traps.md`, section 10, before writing code for one.
+- **File-backed objects.** With `fbm = TRUE` a reader keeps the genotypes in a file (`x@fbm`), by default in R's temporary folder, and not in memory. Use it only for data too large for memory, and save such an object with `gl.save()`: `saveRDS()` stores a pointer to a file that is gone in the next session. In your own code do not call `as.matrix(x)` or `adegenet::glMean(x)` on one: the first reads every genotype into memory, the second returns zeros. Read `references/traps.md`, section 10, before writing code for one.
 
 Attach anything to individuals **by name, never by position**: `pop(x) <- sheet$pop[match(indNames(x), sheet$id)]`. Before that line, check that the IDs in the sheet are unique and that every `indNames(x)` is among them; after it, check the result for `NA`. Sample sheets are rarely in the object's order.
 
