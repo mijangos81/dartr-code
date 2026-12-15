@@ -1,3 +1,12 @@
+# dartr-code 0.6.1 (14 December 2026)
+
+- **`traps.md`, section 10, two new items.** `as.matrix(x)` on a file-backed
+  object reads every genotype into memory (4 bytes each), while the `gl.*`
+  functions and dartR.base's `glMean()`, `glSum()` and `glNA()` read the file
+  in blocks. adegenet's own `glMean()` and `glSum()` return zeros on a
+  file-backed object without an error, and `adegenet::glPca()` stops. Both
+  tested on the CRAN release of dartR.base 1.3.0. `SKILL.md` points to them.
+
 # dartr-code 0.6.0 (19 November 2026)
 
 The reference now describes dartRverse 1.3.0, the release submitted to CRAN,
